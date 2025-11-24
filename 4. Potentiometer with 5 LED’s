@@ -1,0 +1,143 @@
+
+ 
+/*  
+
+  The goal of this program is to read an analog value from pin A0 and turn on  
+
+  different numbers of LEDs depending on how high the value is. 
+
+  The main theme is: Analog Input + Digital Output (LED Level Indicator) 
+
+*/ 
+
+void setup() {   
+
+  // start the serial monitor at 9600 baud 
+
+  Serial.begin(9600);   
+
+  // this lets us see the raw analog value 
+
+  // set all LED pins as outputs 
+
+  pinMode(13, OUTPUT);  
+
+  pinMode(12, OUTPUT);  
+
+  pinMode(11, OUTPUT);  
+
+  pinMode(10, OUTPUT);  
+
+  pinMode(9, OUTPUT);   
+
+}   
+
+void loop() {   
+
+  // read the input on analog pin A0 (0–1023) 
+
+  int analogValue = analogRead(A0);  
+
+  // store the value to decide how many LEDs should light up 
+
+  Serial.println(analogValue);  
+
+  // print the value so we can see it change in real time 
+
+  // If the value is above 900 → turn on all LEDs 
+
+  if (analogValue > 900) {  
+
+    digitalWrite(13, HIGH);  
+
+    digitalWrite(12, HIGH);  
+
+    digitalWrite(11, HIGH);  
+
+    digitalWrite(10, HIGH);  
+
+    digitalWrite(9, HIGH);  
+
+  } 
+
+  // If the value is above 700 → turn on 4 LEDs 
+
+  else if (analogValue > 700) {  
+
+    digitalWrite(13, HIGH);  
+
+    digitalWrite(12, HIGH);  
+
+    digitalWrite(11, HIGH);  
+
+    digitalWrite(10, HIGH);  
+
+    digitalWrite(9, LOW);  
+
+  } 
+
+  // If the value is above 500 → turn on 3 LEDs 
+
+  else if (analogValue > 500) {  
+
+    digitalWrite(13, HIGH);  
+
+    digitalWrite(12, HIGH);  
+
+    digitalWrite(11, HIGH);  
+
+    digitalWrite(10, LOW);  
+
+    digitalWrite(9, LOW);  
+
+  } 
+
+  // If the value is above 300 → turn on 2 LEDs 
+
+  else if (analogValue > 300) {  
+
+    digitalWrite(13, HIGH);  
+
+    digitalWrite(12, HIGH);  
+
+    digitalWrite(11, LOW);  
+
+    digitalWrite(10, LOW);  
+
+    digitalWrite(9, LOW);  
+
+  } 
+
+  // If the value is above 100 → turn on 1 LED 
+
+  else if (analogValue > 100) {  
+
+    digitalWrite(13, HIGH);  
+
+    digitalWrite(12, LOW);  
+
+    digitalWrite(11, LOW);  
+
+    digitalWrite(10, LOW);  
+
+    digitalWrite(9, LOW);  
+
+  } 
+
+  // If the value is 100 or below → turn off all LEDs 
+
+  else {  
+
+    digitalWrite(13, LOW);  
+
+    digitalWrite(12, LOW);  
+
+    digitalWrite(11, LOW);  
+
+    digitalWrite(10, LOW);  
+
+    digitalWrite(9, LOW);  
+
+  } 
+
+} 
