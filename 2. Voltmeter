@@ -1,0 +1,47 @@
+
+/*  
+
+  The goal of this program is to read an analog value from pin A3 and convert it 
+
+  into a voltage between 0V and 5V, then display it on the Serial Monitor. 
+
+  The main theme is: Analog Input  
+
+*/ 
+
+// the setup routine runs once when you press reset: 
+
+void setup() { 
+
+  // initialize serial communication at 9600 bits per second: 
+
+  Serial.begin(9600); 
+
+} 
+
+ 
+ 
+
+// the loop routine runs over and over again forever: 
+
+void loop() { 
+
+  // read the input on analog pin 0: 
+
+  int sensorValue = analogRead(A3); 
+
+  // You have to pull a valuable to any value that you want to read.  
+
+  // Convert the analog reading (which goes from 0 - 1023) to a voltage (0 - 5V): 
+
+  float voltage = sensorValue * (5.0 / 1023.0); 
+
+  //Floating point numbers are not exact, and may yield strange results when compared. For example 9.0 / 0.3 may not quite equal 30.0. You should instead check that the absolute value of the difference between the numbers is less than some small number. 
+
+  // When using float, you always need a decimal. 
+
+  // print out the value you read: 
+
+  Serial.println(voltage); 
+
+} 
