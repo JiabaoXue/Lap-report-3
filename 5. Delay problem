@@ -1,0 +1,86 @@
+
+/*  
+
+  The goal of this program is to blink an LED without using delay(), which lets 
+
+  other code run at the same time without stopping the program. 
+
+  The main theme is: Digital Output 
+
+*/ 
+
+// constant for the LED pin (this number does not change) 
+
+const int ledPin = 11;  // the pin where the LED is connected 
+
+// variable used to track whether the LED is ON or OFF 
+
+int ledState = LOW;      
+
+// variable that stores the last time the LED changed state 
+
+unsigned long previousMillis = 0;   
+
+// how long to wait before toggling the LED (5 seconds) 
+
+const long interval = 5000;   
+
+void setup() { 
+
+  // start the serial monitor at 9600 baud 
+
+  Serial.begin(9600); 
+
+  // set the button pin as INPUT with internal pull-up resistor 
+
+  pinMode(8, INPUT_PULLUP); 
+
+  // set the LED pin as OUTPUT 
+
+  pinMode(ledPin, OUTPUT); 
+
+} 
+
+void loop() { 
+
+  // read the pushbutton state (1 = not pressed, 0 = pressed due to pull-up) 
+
+  int buttonState = digitalRead(8); 
+
+  // print the button state so we can see it in the serial monitor 
+
+  Serial.println(buttonState); 
+
+  // get the current time since the Arduino started running (in ms) 
+
+  unsigned long currentMillis = millis(); 
+
+  // check if the time interval has passed 
+
+  if (currentMillis - previousMillis >= interval) { 
+
+    // update the time of the last toggle 
+
+    previousMillis = currentMillis; 
+
+    // switch the LED state (ON → OFF, OFF → ON) 
+
+    if (ledState == LOW) { 
+
+      ledState = HIGH; 
+
+    }  
+
+    else { 
+
+      ledState = LOW; 
+
+    } 
+
+    // apply the new state to the LED 
+
+    digitalWrite(ledPin, ledState); 
+
+  } 
+
+} 
