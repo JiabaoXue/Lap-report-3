@@ -1,0 +1,41 @@
+
+ 
+/*  
+
+  The goal of this program is to read a value from a potentiometer and display it  
+
+  on the Serial Monitor. 
+
+  The main theme is: Analog Input Processing 
+
+*/ 
+
+// creating a variable for the analog pin connected to the potentiometer 
+
+int analogPin = A3;  
+
+// creating a variable that will store the value read from the potentiometer 
+
+int val = 0;   
+
+  
+
+void setup() {  
+
+    // start the serial monitor at 9600 baud rate 
+
+Serial.begin(9600);    
+
+} 
+
+  
+
+void loop() {  
+
+    val = analogRead(analogPin);      // this reads the value from the potentiometer (0–1023) 
+
+    Serial.println(val);      // this prints the value to the Serial Monitor so we can see it change 
+
+    delay(200);     // pauses the program for 200ms before reading the value again 
+
+} 
