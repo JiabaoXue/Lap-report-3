@@ -1,0 +1,56 @@
+
+/*  
+
+  The goal of this program is to measure an unknown resistance using a voltage  
+
+  divider and display the resistance value on the Serial Monitor. 
+
+  The main theme is: Analog Input 
+
+*/ 
+// the setup routine runs once when you press reset: 
+
+void setup() { 
+
+  // initialize serial communication at 9600 bits per second: 
+
+  Serial.begin(9600); 
+
+} 
+
+ 
+ 
+
+// the loop routine runs over and over again forever: 
+
+void loop() { 
+
+  // read the input on analog pin 0: 
+
+  int sensorValue = analogRead(A0); 
+
+  // You have to pull a valuable to any value that you want to read.  
+
+  float VA = sensorValue * (5.0 / 1023.0 );   // VA is the voltage across the unknown resistor 
+
+ 
+ 
+
+float I = ( (5.0 - VA) / 10000.0);   // calculate the unknown resistance using R = V / I 
+
+ 
+
+ float R = ( VA / I );   // print the resistance value onto the serial monitor 
+
+  Serial.print("resistance = "); 
+
+  Serial.println(R); 
+
+ 
+ 
+ 
+
+} 
+
+ 
+ 
